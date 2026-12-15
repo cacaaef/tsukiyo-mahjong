@@ -1,7 +1,7 @@
 /* 月夜雀亭 · 离线外壳缓存
    只预缓存界面骨架，立绘与牌桌图在首次使用时就地缓存。
    牌局逻辑在本地服务里，所以断网时只能打开大厅，不能开局。 */
-const VERSION = 'tsukiyo-v3'
+const VERSION = 'tsukiyo-v4'
 const SHELL_CACHE = VERSION + '-shell'
 const RUNTIME_CACHE = VERSION + '-runtime'
 const SHELL = [

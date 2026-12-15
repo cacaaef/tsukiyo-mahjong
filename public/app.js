@@ -177,7 +177,7 @@ function showModes(solo){
     '<p class="intro">'+intro+'</p>'+btn(icon('book')+'查看本局规则','learn','guide')+'<br>'+btn(solo?'开始对局':'创建房间',solo?'begin':'host','primary')+'</div>')
 }
 function multi(){
-  modal('好友联机',btn('创建好友房','create','primary')+'<div class="or">或加入已有房间</div><input id="code" placeholder="六位房间号" maxlength="6" inputmode="numeric">'+btn('加入房间','join','primary')+'<p>连接同一 Wi-Fi，扫描好友房二维码或点邀请链接即可入座。</p>')
+  modal('好友联机',btn('创建好友房','create','primary')+'<div class="or">或加入已有房间</div><input id="code" placeholder="六位房间号" maxlength="6" inputmode="numeric">'+btn('加入房间','join','primary')+'<p>扫好友房二维码、点邀请链接，或输入六位房间号都能入座。</p>')
 }
 function waiting(){
   const r=room
@@ -185,7 +185,7 @@ function waiting(){
   const link=/^https?:$/.test(location.protocol)?location.origin:(r.addresses[0]||'')
   const host=r.me===0
   const people=[0,1,2,3].map(i=>r.players[i]?'<div class="'+(i===r.me?'me':'')+'">'+avatar(r.players[i].face)+'<span>'+r.players[i].name+'</span><small>'+(i===0?'房主':'玩家 '+(i+1))+(i===r.me?' · 我':'')+'</small></div>':'<div><i class="avatar empty">+</i>等待入座<small>空位</small></div>').join('')
-  const share=link?'<div class="shareBox"><img alt="扫码加入好友房" src="/qr.png?base='+encodeURIComponent(link)+'&room='+r.code+'"><div><b>同一 Wi-Fi · 扫码入座</b><input readonly id="invite" aria-label="邀请链接" value="'+escapeText(link+'/?room='+r.code)+'" onclick="this.select()">'+btn('复制邀请链接','copy','secondary')+'</div></div>':'<p>未检测到局域网地址，请连接 Wi-Fi 后重新创建房间。</p>'
+  const share=link?'<div class="shareBox"><img alt="扫码加入好友房" src="/qr.png?base='+encodeURIComponent(link)+'&room='+r.code+'"><div><b>扫码入座 · 也可输房间号</b><input readonly id="invite" aria-label="邀请链接" value="'+escapeText(link+'/?room='+r.code)+'" onclick="this.select()">'+btn('复制邀请链接','copy','secondary')+'</div></div>':'<p>没拿到可分享的地址，刷新页面后重新创建房间。</p>'
   modal(modes[r.mode]+(r.mode>=3?' · '+r.total+'局':''),'<div id="friends"><div class="roomCode">房间号 <strong class="number">'+r.code+'</strong><span>'+r.players.length+' / 4</span></div><div class="faces">'+people+'</div>'+share+(host?btn('开始对局 · 空位由电脑补齐','start','primary'):'<p class="waitingText">已入座，等待房主开局</p>')+'</div>','leave')
 }
 function guide(id=state?.mode??mode,back='close'){
