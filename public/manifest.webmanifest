@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "月夜雀亭 · 四人麻将",
+  "short_name": "月夜雀亭",
+  "description": "立直、山西太原立四、杭州白板财神的四人麻将，支持单人对局与同一 Wi-Fi 下的好友房。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#050d1e",
+  "theme_color": "#071932",
+  "categories": ["games", "entertainment"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "单人对局",
+      "short_name": "单人对局",
+      "description": "与三位电脑雀士对战",
+      "url": "/?act=solo",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "好友联机",
+      "short_name": "好友联机",
+      "description": "创建好友房或用房间号加入",
+      "url": "/?act=multi",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+node_modules/
+output/
+tools/
+.playwright-cli/
+
+# 原图 28MB，网页只用压缩后的 webp，不放进仓库
+public/lobby.png
+public/felt.png
+public/mats.png
+public/faces.png
+public/sweets.png
+public/festival.png
+public/dreams.png
+
+公网链接.txt
+公网扫码.png
+手机扫码进大厅.png

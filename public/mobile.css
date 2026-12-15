@@ -1,0 +1,157 @@
+/* Room invitation. The QR code is produced on the host, with its LAN address. */
+html,body{height:100%;width:100%;overflow:hidden}
+body{position:fixed;inset:0;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+article:has(#friends){width:880px;padding:30px 54px 25px}
+article:has(#friends) h2{margin:4px auto 10px}
+.roomCode{display:flex;gap:16px;align-items:center;justify-content:center;font-size:23px;color:#c3d3de}
+.roomCode .number{letter-spacing:6px;font-size:39px}
+.roomCode span{padding:2px 13px;border-left:1px solid #edd39c66}
+#friends .faces{margin:18px auto}
+#friends .faces>div{gap:9px;padding:13px 0 8px;font-size:21px;line-height:1.25}
+#friends .faces small{font-size:17px;color:#aecad2}
+#friends .faces span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#friends .faces .me small{color:var(--gold)}
+#friends .me .avatar{box-shadow:0 0 0 3px #ffd895,0 0 20px #ffcb6f88}
+.shareBox{display:flex;gap:28px;align-items:center;text-align:left;background:#031326a1;border:1px solid #f9da983b;border-radius:10px 30px;padding:18px 28px;margin:0 auto 18px;justify-content:center}
+.shareBox img{width:235px;height:235px;border-radius:10px;image-rendering:pixelated;display:block;background:#fff}
+.shareBox b{display:block;color:#ffdfa4;font:30px var(--kai);margin:0 0 8px}
+.shareBox #invite{font:20px var(--digits);color:#ecf6ff;min-height:44px;width:405px;margin:8px 0 14px;display:block;border:none;border-bottom:1px solid #8093a455;border-radius:0;text-align:left;background:none;padding:4px 0}
+.shareBox .secondary{margin:0;min-height:54px;font-size:24px}
+#friends .waitingText{color:var(--gold);font-size:25px}
+.phone button,.phone .tile{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-webkit-touch-callout:none}
+.phone button:hover,.phone #tools button:hover{transform:none;filter:none}
+.phone .icon{width:36px;height:36px}
+.phone #tools{gap:11px;top:24px;right:24px}
+.phone #tools button{width:83px;height:83px}
+.phone #tools .icon{width:41px;height:41px}
+.phone .guide{font-size:30px;min-height:74px}
+.phone .menu{top:166px}
+.phone .play{width:465px;height:102px;font-size:43px}
+.phone .profile{min-height:106px;top:21px;left:22px}
+.phone .profile span{font-size:30px}
+.phone .profile small{font-size:21px}
+.phone .status{font-size:22px}
+.phone .x{height:82px;width:82px;right:10px;top:6px;font:54px var(--digits);z-index:1}
+.phone .primary,.phone .secondary,.phone input{min-height:78px;font-size:30px}
+.phone article p,.phone .or{font-size:25px;line-height:1.45}
+.phone .manual{font-size:27px;line-height:1.6;touch-action:pan-y;overscroll-behavior:contain}
+.phone .manual h3{font-size:32px}
+.phone .duration button{font-size:27px;min-height:76px}
+.phone .modes small{font-size:23px}
+.phone #chooseMode .modes button{font-size:31px}
+.phone article:not(.wardrobe){max-height:862px;overflow-y:auto;overscroll-behavior:contain}
+.phone:not(.vertical) article:not(.wardrobe){width:900px;padding:28px 55px 32px}
+.phone:not(.vertical) article:has(#friends){width:1000px}
+.phone:not(.vertical) article h2{margin-bottom:10px}
+.phone .manual{max-height:646px}
+.phone #friends .faces>div{font-size:25px}
+.phone #friends .faces small{font-size:22px}
+.phone .shareBox img{width:260px;height:260px}
+.phone .shareBox #invite{font-size:23px;width:465px}
+.phone .shareBox .secondary{min-height:72px}
+.phone .wardrobe .choices span{font-size:24px}
+.phone .wardrobe .useName{font-size:26px}
+.phone #toast{font-size:27px;text-align:center;width:max-content;max-width:86%}
+.phone .won .tile{--w:38px}
+.phone .changes,.phone .ranks{font-size:27px}
+.phone .changes b,.phone .ranks b{font-size:32px}
+.phone .sum{font-size:34px}
+
+/* Portrait lobby and waiting room. Keep the table landscape even with rotation lock. */
+.vertical #stage{width:750px;height:var(--tall)}
+.vertical #landscape{bottom:calc(100% - (100% - 599px * var(--scale)) * 1.103);mask-image:linear-gradient(#000 89%,transparent)}
+.vertical #landscape:after{background:linear-gradient(transparent 55%,#08152a26)}
+.vertical #scene:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#041128bb 95%);pointer-events:none}
+.vertical .heroSkin{left:50%;top:143px;bottom:auto;height:calc(100% - 742px);max-height:1250px}
+.vertical .profile{top:26px;left:25px;max-width:360px;gap:12px}
+.vertical .profile span{max-width:176px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vertical .profile small{font-size:20px;letter-spacing:0}
+.vertical #tools{top:37px;right:24px;gap:10px}
+.vertical #tools button{width:78px;height:78px}
+.vertical .menu{top:auto;right:auto;width:100%;bottom:65px;height:500px}
+.vertical .moon{left:294px;top:-31px;width:145px;height:145px}
+.vertical h1{font-size:98px}
+.vertical h1 sup{top:29px}
+.vertical .play{width:550px;height:101px;margin-bottom:18px;font-size:47px}
+.vertical .play:before,.vertical .play:after{top:46px}
+.vertical .subtitle{margin:12px 0 24px;font-size:28px}
+.vertical .shortcuts{gap:54px}
+.vertical .shortcuts .guide+button:before{left:-28px}
+/* 竖屏大厅多了「安装」一项，收紧间距，避免这一行折行 */
+.vertical .shortcuts.hasInstall{gap:24px}
+.vertical .shortcuts.hasInstall .guide+button:before{left:-13px;height:26px}
+.vertical .shortcuts.hasInstall .guide{font-size:28px;letter-spacing:1px}
+.vertical .shortcuts.hasInstall .icon{width:31px;height:31px}
+/* 横屏手机的菜单栏更窄，同样收紧，让「安装」留在同一行 */
+.phone:not(.vertical) .shortcuts.hasInstall{gap:10px}
+.phone:not(.vertical) .shortcuts.hasInstall .guide{font-size:26px;letter-spacing:2px}
+.phone:not(.vertical) .shortcuts.hasInstall .guide+button:before{left:-6px}
+.vertical .guide{font-size:32px}
+.vertical .status{bottom:25px}
+.vertical article:not(.wardrobe){width:710px;max-height:calc(var(--tall) - 40px);padding:47px 37px 40px}
+.vertical .manual,.vertical article:has(.ruleTabs) .manual{max-height:calc(var(--tall) - 320px)}
+.vertical input{width:420px;min-height:88px;font-size:32px}
+.vertical .primary,.vertical .secondary{min-height:88px;font-size:32px}
+.vertical .shareBox{flex-direction:column;text-align:center;gap:20px;padding:24px 20px}
+.vertical .shareBox img{width:328px;height:328px}
+.vertical .shareBox #invite{width:550px;font-size:26px;text-align:center;min-height:56px}
+.vertical article:has(#friends){width:710px;padding:35px}
+.vertical #friends .faces{gap:5px}
+.vertical #friends .faces>div{font-size:24px}
+.vertical #friends .faces small{font-size:21px}
+.vertical .shareBox .secondary{width:100%;min-height:82px;font-size:32px}
+.vertical #friends .waitingText{font-size:29px}
+.vertical .wardrobe{height:auto;width:714px;max-height:calc(var(--tall) - 34px);padding:22px 30px 28px;gap:18px;overflow-y:auto}
+.vertical .wardrobe header{gap:10px;min-height:78px}
+.vertical .wardrobe header button{font-size:31px;padding:19px 21px}
+.vertical .wardrobe h2{display:none}
+.vertical #closet{grid-template-columns:1fr;height:auto;gap:20px}
+.vertical .person #look{width:100%;height:clamp(260px,calc(var(--tall) - 965px),650px)}
+.vertical .scenery .choices button{height:clamp(124px,calc((var(--tall) - 830px)/3),194px)}
+.vertical .caption{font-size:38px;padding:15px 9px}
+.vertical .caption small{font-size:21px;margin:0}
+.vertical .person .choices button{height:128px}
+.vertical .wardrobe footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:24px}
+.vertical .wardrobe label{display:none}
+.vertical .wardrobe #nick{grid-column:1/3;width:100%;margin:0;min-height:80px}
+.vertical .wardrobe .useName{font-size:26px}
+.vertical .wardrobe footer button{min-width:0;margin:0}
+.vertical .wardrobe footer .primary{grid-column:2/4}
+.vertical .desk .sample{margin:10px auto;width:94%}
+.vertical .matTitle{font-size:39px;margin-top:20px}
+.vertical .desk .choices{gap:11px}
+.vertical .desk .choices button{height:129px}
+.turned #stage{transform:translate(-50%,-50%) rotate(90deg) scale(var(--scale))}
+
+/* Wider hand and direct touch actions. Raise the face, leaving its hitbox fixed. */
+.phone.playing #tools{top:17px;gap:8px;right:19px}
+.phone.playing #tools button{width:80px;height:80px}
+.phone .pos2{top:110px;left:1030px}
+.phone .pos0{bottom:177px}
+.phone .seat{width:290px;font-size:25px}
+.phone .seat>div{width:168px;max-width:168px}
+.phone .seat b{font-size:36px}
+.phone .seat span{font-size:26px}
+.phone .seat em{font-size:26px}
+.phone .counter small{font-size:17px}
+.phone .dora{left:25px;top:18px}
+.phone .localBadge small{font-size:22px}
+.phone #hand{height:165px;padding-bottom:4px;touch-action:none}
+.phone #hand .tile{--w:99px}
+.phone #hand button{height:157px;min-width:0;padding:0 1px 9px}
+.phone #hand button:hover:not(.off),.phone #hand .selected,.phone #hand button:active{transform:none;filter:none}
+.phone #hand .selected .tile{transform:translateY(-23px);box-shadow:0 0 0 4px #ffd270,0 0 23px #ffd270}
+.phone #hand .standing.selected:before{top:-40px}
+.phone #hand .standing:before{top:-15px;font-size:24px}
+.phone #hand .tile{pointer-events:none}
+.phone #hand.dragging:after{bottom:211px}
+.phone #hint,.phone #game:has(.dragging) #hint{top:656px;height:56px;font-size:29px;white-space:nowrap}
+.phone #actions{bottom:237px;right:88px;gap:16px;max-width:1240px}
+.phone #actions button{font-size:38px;min-width:142px;height:94px}
+.phone #actions .tile{--w:40px}
+.phone #pass{top:23px;left:360px;bottom:auto;right:auto}
+.phone #pass button{font-size:26px;min-width:152px;min-height:75px}
+.phone #time{bottom:198px;left:364px;font-size:51px}
+.phone .dir0 .open{top:303px;right:-738px}
+.phone .dir0 .open .tile{--w:30px}
+.phone #game .river .tile{pointer-events:none}
